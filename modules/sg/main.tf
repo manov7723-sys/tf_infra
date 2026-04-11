@@ -148,3 +148,43 @@ resource "aws_security_group_rule" "rds_ingress_from_ec2_one" {
   source_security_group_id = aws_security_group.ec2_one.id
   description              = "Allow DB access from EC2 two only"
 }
+
+# ──────────────────────────────────────────────
+# VPN Security Group
+# ──────────────────────────────────────────────
+resource "aws_security_group" "vpn" {
+  name        = "${var.name}-vpn-sg"
+  description = "Security group for Client VPN endpoint"
+  vpc_id      = var.vpc_id
+  tags        = merge(var.tags, { Name = "${var.name}-vpn-sg" })
+}
+
+resource "aws_security_group_rule" "vpn_ingress_udp" {
+  type              = "ingress"
+  from_port         = var.vpn_port
+  to_port           = var.vpn_port
+  protocol          = "udp"
+  cidr_blocks       = ["0.0.0.0/0"]
+  security_group_id = aws_security_group.vpn.id
+  description       = "Allow VPN UDP"
+}
+
+resource "aws_security_group_rule" "vpn_ingress_tcp" {
+  type              = "ingress"
+  from_port         = var.vpn_port
+  to_port           = var.vpn_port
+  protocol          = "tcp"
+  cidr_blocks       = ["0.0.0.0/0"]
+  security_group_id = aws_security_group.vpn.id
+  description       = "Allow VPN TCP"
+}
+
+resource "aws_security_group_rule" "vpn_egress_all" {
+  type              = "egress"
+  from_port         = 0
+  to_port           = 0
+  protocol          = "-1"
+  cidr_blocks       = ["0.0.0.0/0"]
+  security_group_id = aws_security_group.vpn.id
+  description       = "Allow all outbound"
+}
