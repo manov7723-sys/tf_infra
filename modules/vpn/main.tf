@@ -15,7 +15,7 @@ resource "aws_acm_certificate" "client" {
   certificate_body  = file("${path.root}/certs/client.crt")
   certificate_chain = file("${path.root}/certs/ca.crt")
 
-  tags = merge(var.tags, {
+    tags = merge(var.tags, {
     Name = "${var.vpn_name}-client-cert"
   })
 }
@@ -62,7 +62,7 @@ resource "aws_ec2_client_vpn_network_association" "subnet_2" {
 
 resource "aws_ec2_client_vpn_network_association" "subnet_3" {
   client_vpn_endpoint_id = aws_ec2_client_vpn_endpoint.this.id
-  subnet_id              = var.public_subnet_ids[0]
+  subnet_id              = var.public_subnet_ids[2]
 }
 
 # ── Authorization Rules ───────────────────────────────────────────────────
@@ -98,7 +98,7 @@ resource "aws_ec2_client_vpn_route" "vpc_subnet_2" {
 resource "aws_ec2_client_vpn_route" "vpc_subnet_3" {
   client_vpn_endpoint_id = aws_ec2_client_vpn_endpoint.this.id
   destination_cidr_block = var.vpc_cidr
-  target_vpc_subnet_id   = var.public_subnet_ids[0]
+  target_vpc_subnet_id   = var.public_subnet_ids[2]
   depends_on             = [aws_ec2_client_vpn_network_association.subnet_3]
 }
 
@@ -119,6 +119,6 @@ resource "aws_ec2_client_vpn_route" "internet_subnet_2" {
 resource "aws_ec2_client_vpn_route" "internet_subnet_3" {
   client_vpn_endpoint_id = aws_ec2_client_vpn_endpoint.this.id
   destination_cidr_block = "0.0.0.0/0"
-  target_vpc_subnet_id   = var.public_subnet_ids[0]
+  target_vpc_subnet_id   = var.public_subnet_ids[2]
   depends_on             = [aws_ec2_client_vpn_network_association.subnet_3]
 }
