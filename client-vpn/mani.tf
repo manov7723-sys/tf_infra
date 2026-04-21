@@ -33,10 +33,10 @@ module "client_vpn" {
   # from vpc module
   vpc_id             = module.vpc.vpc_id
   vpc_cidr           = module.vpc.vpc_cidr
-  private_subnet_ids = module.vpc.private_subnet_ids
-  public_subnet_ids = module.vpc.public_subnet_ids
+  private_subnet_ids = slice(module.vpc.private_subnet_ids, 0, 2)
+  public_subnet_ids  = slice(module.vpc.public_subnet_ids, 2, 3)
 
-  # from sg module ✅
+  # from sg module
   security_group_ids = [module.sg.vpn_sg_id]
 
   tags = var.tags

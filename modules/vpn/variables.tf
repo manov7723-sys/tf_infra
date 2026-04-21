@@ -1,54 +1,59 @@
-variable "vpc_id" {
-  type = string
-}
-
-variable "vpc_cidr" {
-  type = string
-}
-
 variable "vpn_name" {
-  type    = string
-  default = "my-client-vpn"
+  description = "Name of the Client VPN"
+  type        = string
 }
 
 variable "client_cidr" {
-  type    = string
-  default = "19.0.0.0/16"
-}
-
-variable "private_subnet_ids" {
-  type = list(string)
-}
-
-variable "public_subnet_ids" {
-  type = list(string)
-}
-
-variable "security_group_ids" {
-  type = list(string)
+  description = "CIDR block for VPN clients (must not overlap with VPC CIDR)"
+  type        = string
 }
 
 variable "transport_protocol" {
-  type    = string
-  default = "udp"
+  description = "VPN transport protocol (tcp or udp)"
+  type        = string
 }
 
 variable "vpn_port" {
-  type    = number
-  default = 443
+  description = "Port used by VPN"
+  type        = number
 }
 
 variable "split_tunnel" {
-  type    = bool
-  default = false
+  description = "Enable split tunnel"
+  type        = bool
 }
 
 variable "dns_servers" {
-  type    = list(string)
-  default = ["8.8.8.8", "8.8.4.4"]
+  description = "DNS servers for VPN clients"
+  type        = list(string)
+}
+
+variable "vpc_id" {
+  description = "VPC ID where VPN will be attached"
+  type        = string
+}
+
+variable "vpc_cidr" {
+  description = "CIDR block of the VPC"
+  type        = string
+}
+
+variable "private_subnet_ids" {
+  description = "List of private subnet IDs"
+  type        = list(string)
+}
+
+variable "security_group_ids" {
+  description = "Security group IDs for VPN"
+  type        = list(string)
 }
 
 variable "tags" {
-  type    = map(string)
-  default = {}
+  description = "Tags for resources"
+  type        = map(string)
+}
+
+variable "public_subnet_ids" {
+  description = "List of public subnet IDs to associate with VPN"
+  type        = list(string)
 }
